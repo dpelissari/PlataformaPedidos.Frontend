@@ -1,23 +1,25 @@
 # PlataformaPedidos.Frontend
 
-Tela de pedidos em Angular 22. A API fica no repositório `PlataformaPedidos.Backend`, em `http://localhost:5081`.
+Front-end em Angular 22 da [PlataformaPedidos](https://github.com/dpelissari/PlataformaPedidos.Backend). Consome a API em `http://localhost:5081`.
 
-## Telas
+> Consulte o [repositório do back-end](https://github.com/dpelissari/PlataformaPedidos.Backend) para instruções de como subir toda a aplicação de uma vez.
 
-- Lista de pedidos, com status em português. Enquanto algum pedido está aguardando pagamento, a lista consulta a API a cada 2 segundos.
-- Detalhe do pedido, com os mesmos comandos e a mesma consulta enquanto o pagamento não termina.
-- Novo pedido: o CEP com 8 dígitos busca o endereço, os itens entram e saem do formulário, e o total é calculado na hora.
-- Cartão: o número fica no Mercado Pago. A tela pede o token e envia o pagamento. As credenciais de teste ficam no backend, no arquivo `mercadopago.local.json`.
+## Telas e fluxos
 
-Pedir pagamento e cancelar ficam disponíveis conforme o status. O cancelamento pede um motivo.
+* **Lista de pedidos:** exibe os pedidos com status em português. Enquanto houver algum pedido aguardando pagamento, a tela consulta a API a cada 2 segundos para atualizar o status.
+* **Detalhe do pedido:** mostra os dados do pedido, mantém a consulta a cada 2 segundos enquanto o pagamento não é concluído e disponibiliza os comandos permitidos pelo status atual.
+* **Novo pedido:** busca o endereço ao preencher um CEP com 8 dígitos, permite adicionar e remover itens dinamicamente e calcula o total em tempo real.
+* **Pagamento com cartão:** o número do cartão vai direto para o Mercado Pago; a tela recebe o token e envia para a API. As credenciais de teste ficam configuradas no back-end em `mercadopago.local.json`.
 
-## Como rodar
+As ações de **pedir pagamento** e **cancelar** são exibidas conforme o estado do pedido. Ao cancelar, o usuário informa o motivo.
 
-Com a API no ar:
+## Como rodar isoladamente
+
+Com a API já em execução em `http://localhost:5081`:
 
 ```powershell
 npm install
 npm start
 ```
 
-A aplicação abre em `http://localhost:4200`. O CORS da API já aceita essa origem.
+A aplicação roda em `http://localhost:4200`. A API já está configurada com CORS para essa origem.
